@@ -13,10 +13,10 @@
     "TU": {
       "buy_price": 13.1,
       "buy_date": "2026-10-28",
-      "current_price": NaN,
-      "unrealized_pnl": NaN,
-      "current_r": NaN,
-      "total_pnl": NaN,
+      "current_price": 13.25,
+      "unrealized_pnl": 15.0,
+      "current_r": 0.23,
+      "total_pnl": 15.0,
       "entry_price": 13.1,
       "current_sl": 12.44,
       "risk_per_share": 0.66,
@@ -43,10 +43,10 @@
       "entry_date": "2026-11-16",
       "buy_price": 128.5,
       "auto_paper_trade": true,
-      "current_price": NaN,
-      "unrealized_pnl": NaN,
-      "current_r": NaN,
-      "total_pnl": NaN
+      "current_price": 125.5,
+      "unrealized_pnl": -2400.0,
+      "current_r": -0.5,
+      "total_pnl": -2400.0
     },
     "PR9": {
       "ticker": "PR9",
@@ -66,10 +66,10 @@
       "entry_date": "2026-11-17",
       "buy_price": 19.45,
       "auto_paper_trade": true,
-      "current_price": NaN,
-      "unrealized_pnl": NaN,
-      "current_r": NaN,
-      "total_pnl": NaN
+      "current_price": 18.65,
+      "unrealized_pnl": -2720.0,
+      "current_r": -0.55,
+      "total_pnl": -2720.0
     },
     "TIDLOR": {
       "ticker": "TIDLOR",
@@ -89,10 +89,10 @@
       "entry_date": "2026-11-17",
       "buy_price": 16.95,
       "auto_paper_trade": true,
-      "current_price": NaN,
-      "unrealized_pnl": NaN,
-      "current_r": NaN,
-      "total_pnl": NaN
+      "current_price": 16.75,
+      "unrealized_pnl": -1040.0,
+      "current_r": -0.21,
+      "total_pnl": -1040.0
     }
   },
   "trade_history": [
@@ -223,7 +223,7 @@
     "MALEE",
     "KAMART"
   ],
-  "last_daily_scan_date": "2026-11-28",
+  "last_daily_scan_date": "2026-12-01",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
