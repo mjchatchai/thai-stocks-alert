@@ -112,8 +112,12 @@ def run_scan(config_path: str = "config/watchlist.json") -> List[Dict[str, Any]]
             continue
         try:
             yf_sym = f"{ticker}.BK"
-            df = yf.Ticker(yf_sym).history(period="2y", interval="1d", auto_adjust=False)
-            if df is None or df.empty or len(df) < 35:
+            raw_df = yf.Ticker(yf_sym).history(period="2y", interval="1d", auto_adjust=False)
+            if raw_df is None or raw_df.empty:
+                print(f"[ข้าม] {ticker}: ข้อมูลไม่เพียงพอ")
+                continue
+            df = raw_df.dropna(subset=["Close", "High", "Low"]).copy()
+            if len(df) < 35:
                 print(f"[ข้าม] {ticker}: ข้อมูลไม่เพียงพอ")
                 continue
 
