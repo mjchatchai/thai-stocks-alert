@@ -46,10 +46,11 @@ def passes_thai_liquidity_filter(df: pd.DataFrame, min_turnover_thb: float = 100
     - 20-day Average Daily Value (Turnover) >= 10,000,000 THB
     - Close price >= 1.00 THB (exclude Penny stocks)
     """
-    if len(df) < 20:
+    df_clean = df.dropna(subset=["Close", "Volume"])
+    if len(df_clean) < 20:
         return False
-    curr_close = float(df["Close"].iloc[-1])
+    curr_close = float(df_clean["Close"].iloc[-1])
     if curr_close < min_price:
         return False
-    turnover_20 = (df["Volume"] * df["Close"]).iloc[-20:].mean()
+    turnover_20 = (df_clean["Volume"] * df_clean["Close"]).iloc[-20:].mean()
     return float(turnover_20) >= min_turnover_thb
