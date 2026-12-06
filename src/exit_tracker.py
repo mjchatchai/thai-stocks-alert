@@ -21,16 +21,20 @@ class Thai6ButtonExitTracker:
         pos = dict(position)
         tk = pos.get("ticker", "")
 
-        close = df["Close"]
-        high = df["High"]
-        low = df["Low"]
+        df_clean = df.dropna(subset=["Close", "High", "Low"])
+        if df_clean.empty:
+            return pos, actions
+
+        close = df_clean["Close"]
+        high = df_clean["High"]
+        low = df_clean["Low"]
 
         curr_close = float(close.iloc[-1])
         curr_high = float(high.iloc[-1])
         curr_low = float(low.iloc[-1])
-        date_str = str(df.index[-1])[:10]
+        date_str = str(df_clean.index[-1])[:10]
 
-        ema21 = float(df["Close"].ewm(span=self.trailing_ema, adjust=False).mean().iloc[-1])
+        ema21 = float(close.ewm(span=self.trailing_ema, adjust=False).mean().iloc[-1])
 
         entry = float(pos.get("entry_price") or pos.get("buy_price") or curr_close)
         if entry <= 0:
@@ -53,6 +57,12 @@ class Thai6ButtonExitTracker:
         pos["target_5r"] = round(target_5r, 2)
         pos["current_price"] = round(curr_close, 2)
         pos["unrealized_pnl"] = round((curr_close - entry) * curr_shares, 2)
+
+        # Skip exit evaluation on the same bar as entry (days_held == 0) so entry-day intraday low never stops itself out
+        entry_date_str = str(pos.get("entry_date") or pos.get("buy_date") or "")[:10]
+        if entry_date_str and date_str <= entry_date_str:
+            self._update_metrics(pos, entry, risk_per_share, initial_shares, curr_close)
+            return pos, actions
 
         # 1. Stop Loss Hit Check
         if curr_low <= sl or curr_close <= sl:
