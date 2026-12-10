@@ -13,10 +13,10 @@
     "TU": {
       "buy_price": 13.1,
       "buy_date": "2026-10-28",
-      "current_price": 14.15,
-      "unrealized_pnl": 105.0,
-      "current_r": 1.59,
-      "total_pnl": 105.0,
+      "current_price": 14.4,
+      "unrealized_pnl": 130.0,
+      "current_r": 1.97,
+      "total_pnl": 130.0,
       "entry_price": 13.1,
       "current_sl": 12.44,
       "risk_per_share": 0.66,
@@ -43,10 +43,10 @@
       "entry_date": "2026-11-16",
       "buy_price": 128.5,
       "auto_paper_trade": true,
-      "current_price": 127.5,
-      "unrealized_pnl": -800.0,
-      "current_r": -0.17,
-      "total_pnl": -800.0
+      "current_price": 126.5,
+      "unrealized_pnl": -1600.0,
+      "current_r": -0.33,
+      "total_pnl": -1600.0
     },
     "PR9": {
       "ticker": "PR9",
@@ -89,10 +89,10 @@
       "entry_date": "2026-12-02",
       "buy_price": 46.2,
       "auto_paper_trade": true,
-      "current_price": 48.0,
-      "unrealized_pnl": 2340.0,
-      "current_r": 0.49,
-      "total_pnl": 2340.0
+      "current_price": 47.0,
+      "unrealized_pnl": 1040.0,
+      "current_r": 0.22,
+      "total_pnl": 1040.0
     },
     "TFG": {
       "ticker": "TFG",
@@ -135,10 +135,29 @@
       "entry_date": "2026-12-04",
       "buy_price": 43.7,
       "auto_paper_trade": true,
-      "current_price": 43.9,
-      "unrealized_pnl": 320.0,
-      "current_r": 0.07,
-      "total_pnl": 320.0
+      "current_price": 43.1,
+      "unrealized_pnl": -960.0,
+      "current_r": -0.2,
+      "total_pnl": -960.0
+    },
+    "CPN": {
+      "ticker": "CPN",
+      "entry_price": 65.25,
+      "current_sl": 61.5,
+      "stop_loss": 61.5,
+      "risk_per_share": 3.75,
+      "shares": 1300,
+      "current_shares": 1300,
+      "initial_shares": 1300,
+      "target_3r": 76.5,
+      "target_5r": 84.0,
+      "position_capital": 84825.0,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "buy_date": "2026-12-09",
+      "entry_date": "2026-12-09",
+      "buy_price": 65.25,
+      "auto_paper_trade": true
     }
   },
   "trade_history": [
@@ -287,7 +306,7 @@
     "MALEE",
     "KAMART"
   ],
-  "last_daily_scan_date": "2026-12-09",
+  "last_daily_scan_date": "2026-12-10",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
