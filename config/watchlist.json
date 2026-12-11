@@ -13,10 +13,10 @@
     "TU": {
       "buy_price": 13.1,
       "buy_date": "2026-10-28",
-      "current_price": 14.4,
-      "unrealized_pnl": 130.0,
-      "current_r": 1.97,
-      "total_pnl": 130.0,
+      "current_price": 14.25,
+      "unrealized_pnl": 115.0,
+      "current_r": 1.74,
+      "total_pnl": 115.0,
       "entry_price": 13.1,
       "current_sl": 12.44,
       "risk_per_share": 0.66,
@@ -43,10 +43,10 @@
       "entry_date": "2026-11-16",
       "buy_price": 128.5,
       "auto_paper_trade": true,
-      "current_price": 126.5,
-      "unrealized_pnl": -1600.0,
-      "current_r": -0.33,
-      "total_pnl": -1600.0
+      "current_price": 125.5,
+      "unrealized_pnl": -2400.0,
+      "current_r": -0.5,
+      "total_pnl": -2400.0
     },
     "PR9": {
       "ticker": "PR9",
@@ -89,10 +89,10 @@
       "entry_date": "2026-12-02",
       "buy_price": 46.2,
       "auto_paper_trade": true,
-      "current_price": 47.0,
-      "unrealized_pnl": 1040.0,
-      "current_r": 0.22,
-      "total_pnl": 1040.0
+      "current_price": 46.6,
+      "unrealized_pnl": 520.0,
+      "current_r": 0.11,
+      "total_pnl": 520.0
     },
     "TFG": {
       "ticker": "TFG",
@@ -112,10 +112,10 @@
       "entry_date": "2026-12-03",
       "buy_price": 9.7,
       "auto_paper_trade": true,
-      "current_price": 9.64,
-      "unrealized_pnl": -372.0,
-      "current_r": -0.07,
-      "total_pnl": -372.0
+      "current_price": 9.84,
+      "unrealized_pnl": 868.0,
+      "current_r": 0.17,
+      "total_pnl": 868.0
     },
     "KTB": {
       "ticker": "KTB",
@@ -135,10 +135,10 @@
       "entry_date": "2026-12-04",
       "buy_price": 43.7,
       "auto_paper_trade": true,
-      "current_price": 43.1,
-      "unrealized_pnl": -960.0,
-      "current_r": -0.2,
-      "total_pnl": -960.0
+      "current_price": 43.3,
+      "unrealized_pnl": -640.0,
+      "current_r": -0.14,
+      "total_pnl": -640.0
     },
     "CPN": {
       "ticker": "CPN",
@@ -157,7 +157,11 @@
       "buy_date": "2026-12-09",
       "entry_date": "2026-12-09",
       "buy_price": 65.25,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 64.75,
+      "unrealized_pnl": -650.0,
+      "current_r": -0.13,
+      "total_pnl": -650.0
     }
   },
   "trade_history": [
@@ -306,7 +310,7 @@
     "MALEE",
     "KAMART"
   ],
-  "last_daily_scan_date": "2026-12-10",
+  "last_daily_scan_date": "2026-12-11",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
