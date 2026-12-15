@@ -13,10 +13,10 @@
     "TU": {
       "buy_price": 13.1,
       "buy_date": "2026-10-28",
-      "current_price": 14.3,
-      "unrealized_pnl": 120.0,
-      "current_r": 1.82,
-      "total_pnl": 120.0,
+      "current_price": 13.95,
+      "unrealized_pnl": 85.0,
+      "current_r": 1.29,
+      "total_pnl": 85.0,
       "entry_price": 13.1,
       "current_sl": 12.44,
       "risk_per_share": 0.66,
@@ -43,10 +43,10 @@
       "entry_date": "2026-11-16",
       "buy_price": 128.5,
       "auto_paper_trade": true,
-      "current_price": 125.0,
-      "unrealized_pnl": -2800.0,
-      "current_r": -0.58,
-      "total_pnl": -2800.0
+      "current_price": 124.0,
+      "unrealized_pnl": -3600.0,
+      "current_r": -0.75,
+      "total_pnl": -3600.0
     },
     "PR9": {
       "ticker": "PR9",
@@ -66,10 +66,10 @@
       "entry_date": "2026-11-17",
       "buy_price": 19.45,
       "auto_paper_trade": true,
-      "current_price": 19.5,
-      "unrealized_pnl": 170.0,
-      "current_r": 0.03,
-      "total_pnl": 170.0
+      "current_price": 19.65,
+      "unrealized_pnl": 680.0,
+      "current_r": 0.14,
+      "total_pnl": 680.0
     },
     "CENTEL": {
       "ticker": "CENTEL",
@@ -112,10 +112,10 @@
       "entry_date": "2026-12-03",
       "buy_price": 9.7,
       "auto_paper_trade": true,
-      "current_price": 9.8,
-      "unrealized_pnl": 620.0,
-      "current_r": 0.12,
-      "total_pnl": 620.0
+      "current_price": 9.7,
+      "unrealized_pnl": -0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0
     },
     "KTB": {
       "ticker": "KTB",
@@ -135,10 +135,10 @@
       "entry_date": "2026-12-04",
       "buy_price": 43.7,
       "auto_paper_trade": true,
-      "current_price": 42.6,
-      "unrealized_pnl": -1760.0,
-      "current_r": -0.37,
-      "total_pnl": -1760.0
+      "current_price": 42.8,
+      "unrealized_pnl": -1440.0,
+      "current_r": -0.31,
+      "total_pnl": -1440.0
     },
     "CPN": {
       "ticker": "CPN",
@@ -158,10 +158,10 @@
       "entry_date": "2026-12-09",
       "buy_price": 65.25,
       "auto_paper_trade": true,
-      "current_price": 64.75,
-      "unrealized_pnl": -650.0,
-      "current_r": -0.13,
-      "total_pnl": -650.0
+      "current_price": 65.25,
+      "unrealized_pnl": 0.0,
+      "current_r": 0.0,
+      "total_pnl": 0.0
     }
   },
   "trade_history": [
@@ -310,7 +310,7 @@
     "MALEE",
     "KAMART"
   ],
-  "last_daily_scan_date": "2026-12-12",
+  "last_daily_scan_date": "2026-12-15",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
