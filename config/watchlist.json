@@ -13,10 +13,10 @@
     "TU": {
       "buy_price": 13.1,
       "buy_date": "2026-10-28",
-      "current_price": 13.95,
-      "unrealized_pnl": 85.0,
-      "current_r": 1.29,
-      "total_pnl": 85.0,
+      "current_price": 13.9,
+      "unrealized_pnl": 80.0,
+      "current_r": 1.21,
+      "total_pnl": 80.0,
       "entry_price": 13.1,
       "current_sl": 12.44,
       "risk_per_share": 0.66,
@@ -89,10 +89,10 @@
       "entry_date": "2026-12-02",
       "buy_price": 46.2,
       "auto_paper_trade": true,
-      "current_price": 44.6,
-      "unrealized_pnl": -2080.0,
-      "current_r": -0.43,
-      "total_pnl": -2080.0
+      "current_price": 44.7,
+      "unrealized_pnl": -1950.0,
+      "current_r": -0.41,
+      "total_pnl": -1950.0
     },
     "TFG": {
       "ticker": "TFG",
@@ -112,10 +112,10 @@
       "entry_date": "2026-12-03",
       "buy_price": 9.7,
       "auto_paper_trade": true,
-      "current_price": 9.7,
-      "unrealized_pnl": -0.0,
-      "current_r": 0.0,
-      "total_pnl": 0.0
+      "current_price": 9.58,
+      "unrealized_pnl": -744.0,
+      "current_r": -0.15,
+      "total_pnl": -744.0
     },
     "KTB": {
       "ticker": "KTB",
@@ -135,10 +135,10 @@
       "entry_date": "2026-12-04",
       "buy_price": 43.7,
       "auto_paper_trade": true,
-      "current_price": 42.8,
-      "unrealized_pnl": -1440.0,
-      "current_r": -0.31,
-      "total_pnl": -1440.0
+      "current_price": 42.6,
+      "unrealized_pnl": -1760.0,
+      "current_r": -0.37,
+      "total_pnl": -1760.0
     },
     "CPN": {
       "ticker": "CPN",
@@ -158,10 +158,10 @@
       "entry_date": "2026-12-09",
       "buy_price": 65.25,
       "auto_paper_trade": true,
-      "current_price": 65.25,
-      "unrealized_pnl": 0.0,
-      "current_r": 0.0,
-      "total_pnl": 0.0
+      "current_price": 64.75,
+      "unrealized_pnl": -650.0,
+      "current_r": -0.13,
+      "total_pnl": -650.0
     }
   },
   "trade_history": [
@@ -310,7 +310,7 @@
     "MALEE",
     "KAMART"
   ],
-  "last_daily_scan_date": "2026-12-15",
+  "last_daily_scan_date": "2026-12-16",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
