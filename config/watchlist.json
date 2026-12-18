@@ -13,10 +13,10 @@
     "TU": {
       "buy_price": 13.1,
       "buy_date": "2026-10-28",
-      "current_price": 13.7,
-      "unrealized_pnl": 60.0,
-      "current_r": 0.91,
-      "total_pnl": 60.0,
+      "current_price": 14.0,
+      "unrealized_pnl": 90.0,
+      "current_r": 1.36,
+      "total_pnl": 90.0,
       "entry_price": 13.1,
       "current_sl": 12.44,
       "risk_per_share": 0.66,
@@ -43,10 +43,10 @@
       "entry_date": "2026-11-17",
       "buy_price": 19.45,
       "auto_paper_trade": true,
-      "current_price": 19.15,
-      "unrealized_pnl": -1020.0,
-      "current_r": -0.21,
-      "total_pnl": -1020.0
+      "current_price": 19.2,
+      "unrealized_pnl": -850.0,
+      "current_r": -0.17,
+      "total_pnl": -850.0
     },
     "CENTEL": {
       "ticker": "CENTEL",
@@ -66,10 +66,10 @@
       "entry_date": "2026-12-02",
       "buy_price": 46.2,
       "auto_paper_trade": true,
-      "current_price": 44.1,
-      "unrealized_pnl": -2730.0,
-      "current_r": -0.57,
-      "total_pnl": -2730.0
+      "current_price": 43.5,
+      "unrealized_pnl": -3510.0,
+      "current_r": -0.73,
+      "total_pnl": -3510.0
     },
     "TFG": {
       "ticker": "TFG",
@@ -89,56 +89,10 @@
       "entry_date": "2026-12-03",
       "buy_price": 9.7,
       "auto_paper_trade": true,
-      "current_price": 9.5,
-      "unrealized_pnl": -1240.0,
-      "current_r": -0.25,
-      "total_pnl": -1240.0
-    },
-    "KTB": {
-      "ticker": "KTB",
-      "entry_price": 43.7,
-      "current_sl": 40.75,
-      "stop_loss": 40.75,
-      "risk_per_share": 2.95,
-      "shares": 1600,
-      "current_shares": 1600,
-      "initial_shares": 1600,
-      "target_3r": 52.75,
-      "target_5r": 58.5,
-      "position_capital": 69920.0,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "buy_date": "2026-12-04",
-      "entry_date": "2026-12-04",
-      "buy_price": 43.7,
-      "auto_paper_trade": true,
-      "current_price": 42.3,
-      "unrealized_pnl": -2240.0,
-      "current_r": -0.47,
-      "total_pnl": -2240.0
-    },
-    "CPN": {
-      "ticker": "CPN",
-      "entry_price": 65.25,
-      "current_sl": 61.5,
-      "stop_loss": 61.5,
-      "risk_per_share": 3.75,
-      "shares": 1300,
-      "current_shares": 1300,
-      "initial_shares": 1300,
-      "target_3r": 76.5,
-      "target_5r": 84.0,
-      "position_capital": 84825.0,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "buy_date": "2026-12-09",
-      "entry_date": "2026-12-09",
-      "buy_price": 65.25,
-      "auto_paper_trade": true,
-      "current_price": 64.0,
-      "unrealized_pnl": -1625.0,
-      "current_r": -0.33,
-      "total_pnl": -1625.0
+      "current_price": 9.54,
+      "unrealized_pnl": -992.0,
+      "current_r": -0.2,
+      "total_pnl": -992.0
     }
   },
   "trade_history": [
@@ -267,6 +221,42 @@
       "exit_date": "2026-12-17",
       "days_held": 31,
       "exit_reason": "6 Red Buttons SELL_NOW Exit"
+    },
+    {
+      "ticker": "KTB",
+      "entry_price": 43.7,
+      "exit_price": 42.5,
+      "buy_price": 43.7,
+      "sell_price": 42.5,
+      "shares": 1600,
+      "realized_pnl": -1920.0,
+      "r_multiple": -0.41,
+      "pnl_r": -0.41,
+      "pnl_pct": -2.75,
+      "buy_date": "2026-12-04",
+      "sell_date": "2026-12-18",
+      "entry_date": "2026-12-04",
+      "exit_date": "2026-12-18",
+      "days_held": 14,
+      "exit_reason": "6 Red Buttons SELL_NOW Exit"
+    },
+    {
+      "ticker": "CPN",
+      "entry_price": 65.25,
+      "exit_price": 64.0,
+      "buy_price": 65.25,
+      "sell_price": 64.0,
+      "shares": 1300,
+      "realized_pnl": -1625.0,
+      "r_multiple": -0.33,
+      "pnl_r": -0.33,
+      "pnl_pct": -1.92,
+      "buy_date": "2026-12-09",
+      "sell_date": "2026-12-18",
+      "entry_date": "2026-12-09",
+      "exit_date": "2026-12-18",
+      "days_held": 9,
+      "exit_reason": "6 Red Buttons SELL_NOW Exit"
     }
   ],
   "tickers": [
@@ -305,7 +295,7 @@
     "MALEE",
     "KAMART"
   ],
-  "last_daily_scan_date": "2026-12-17",
+  "last_daily_scan_date": "2026-12-18",
   "active_positions": {},
   "last_scan_date": "2026-11-03"
 }
