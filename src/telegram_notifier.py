@@ -123,7 +123,7 @@ def format_stat_message(cfg: Dict[str, Any]) -> str:
             bdate = info.get("entry_date", info.get("buy_date", "-"))
             sh_str = f"{sh:,} หุ้น @ " if sh > 0 else ""
             sl_str = f" | SL ฿{sl:.2f}" if sl > 0 else ""
-            tp_str = f" | 3R ฿{t3:.2f}" if t3 > 0 else ""
+            tp_str = f" | TP1 ฿{t3:.2f}" if t3 > 0 else ""
             lines.append(f"• <code>{tk:<5}</code> ({sh_str}฿{bp:.2f}{sl_str}{tp_str})")
     else:
         lines.append("<i>(ไม่มีหุ้นที่กำลังถือในโซน 1)</i>")

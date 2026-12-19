@@ -36,6 +36,29 @@ from src.telegram_notifier import (
 )
 
 
+def _is_in_sl_cooldown(ticker: str, trade_history: List[Dict[str, Any]], ref_date_str: str, cooldown_days: int = 10) -> bool:
+    if cooldown_days <= 0 or not trade_history:
+        return False
+    try:
+        ref_dt = datetime.strptime(ref_date_str[:10], "%Y-%m-%d").date()
+    except Exception:
+        return False
+    tk_up = ticker.upper()
+    for t in reversed(trade_history):
+        if str(t.get("ticker", "")).upper() != tk_up:
+            continue
+        r_val = float(t.get("pnl_r", t.get("r_multiple", 0.0)))
+        if r_val < 0:
+            ex_str = str(t.get("exit_date") or t.get("sell_date") or "")[:10]
+            try:
+                ex_dt = datetime.strptime(ex_str, "%Y-%m-%d").date()
+                if 0 <= (ref_dt - ex_dt).days < cooldown_days:
+                    return True
+            except Exception:
+                continue
+    return False
+
+
 def _atomic_save_config(config_path: str, data: dict):
     tmp_dir = os.path.dirname(config_path)
     with tempfile.NamedTemporaryFile("w", dir=tmp_dir, delete=False, encoding="utf-8") as tf:
@@ -200,27 +223,58 @@ def run_scan(config_path: str = "config/watchlist.json") -> List[Dict[str, Any]]
 
     portfolio = updated_portfolio
 
-    # Process New BUY_NOW Signals with SET 8-tier Board Lot Sizing
+    # Process New BUY_NOW Signals with SET 8-tier Board Lot Sizing, Trend/Extension Gate, Heat Cap & SL Cooldown
     buy_now_list = [x for x in scan_results if x["latest"]["action_today"] == "BUY_NOW"]
     sell_now_list = [x for x in scan_results if x["latest"]["action_today"] == "SELL_NOW"]
 
-    for item in buy_now_list:
+    max_open_positions = int(cfg.get("max_open_positions", 5))
+    sl_cooldown_days = int(cfg.get("sl_cooldown_days", 10))
+    max_ext_pct = float(cfg.get("max_auto_entry_ema21_ext_pct", 6.0))
+
+    def _ema21_dist_key(item: Dict[str, Any]) -> float:
+        st_i = item["latest"]
+        c_p = float(st_i.get("close", 0.0))
+        e21 = float(st_i.get("ema_slow", 0.0))
+        return abs((c_p - e21) / e21) if (c_p > 0 and e21 > 0) else 999.0
+
+    for item in sorted(buy_now_list, key=_ema21_dist_key):
         tk = item["ticker"]
         if tk not in portfolio:
+            if len(portfolio) >= max_open_positions:
+                print(f"[HeatCap] พอร์ตเต็มเพดาน {max_open_positions} ตัวแล้ว -> ข้ามการเปิดสถานะอัตโนมัติ {tk}")
+                continue
             if not item.get("is_liquid", True):
                 print(f"[Liquidity] {tk} ไม่ผ่านเกณฑ์สภาพคล่อง SET (Turnover 20D < 10M ฿ หรือ ราคา < 1 ฿) -> ข้ามการเข้าซื้อ")
+                continue
+            if _is_in_sl_cooldown(tk, cfg.get("trade_history", []), scan_date_val, sl_cooldown_days):
+                print(f"[Cooldown] {tk} เพิ่งโดน Stop Loss ภายใน {sl_cooldown_days} วัน -> พักรอรอบใหม่")
                 continue
 
             df_item = dfs.get(tk)
             st = item["latest"]
-            pos_calc = risk_manager.calculate_position(tk, df_item, st["close"])
+            if df_item is None or len(df_item) < 50:
+                continue
+
+            ema50_val = float(df_item["Close"].ewm(span=50, adjust=False).mean().iloc[-1])
+            ema21_val = float(st.get("ema_slow") or df_item["Close"].ewm(span=21, adjust=False).mean().iloc[-1])
+            close_val = float(st["close"])
+
+            if close_val <= ema50_val:
+                print(f"[TrendFilter] {tk} ราคา (฿{close_val:.2f}) อยู่ใต้เส้นเทรนด์หลัก EMA50 (฿{ema50_val:.2f}) -> ข้ามสัญญาณสวนเทรนด์")
+                continue
+            if ema21_val > 0 and close_val > ema21_val * (1.0 + max_ext_pct / 100.0):
+                dist_p = ((close_val - ema21_val) / ema21_val) * 100.0
+                print(f"[ExtFilter] {tk} ราคาฉีกห่าง EMA21 ถึง +{dist_p:.1f}% (> {max_ext_pct:.1f}%) -> ข้ามป้องกันการไล่ราคาปลายเทรนด์")
+                continue
+
+            pos_calc = risk_manager.calculate_position(tk, df_item, close_val)
             if pos_calc:
                 pos_calc["buy_date"] = scan_date_val
                 pos_calc["entry_date"] = scan_date_val
                 pos_calc["buy_price"] = pos_calc["entry_price"]
                 pos_calc["auto_paper_trade"] = True
                 portfolio[tk] = pos_calc
-                print(f"Auto-Paper Trade Entry (Bot 2): {tk} @ ฿{pos_calc['entry_price']:.2f} | Shares: {pos_calc['shares']:,} | SL: ฿{pos_calc['current_sl']:.2f} | 3R: ฿{pos_calc['target_3r']:.2f}")
+                print(f"Auto-Paper Trade Entry (Bot 2): {tk} @ ฿{pos_calc['entry_price']:.2f} | Shares: {pos_calc['shares']:,} | SL: ฿{pos_calc['current_sl']:.2f} | TP1(1.5R): ฿{pos_calc['target_3r']:.2f}")
 
     cfg["portfolio"] = portfolio
 

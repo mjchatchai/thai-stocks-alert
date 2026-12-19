@@ -3,7 +3,7 @@ Risk Management Engine for Thai SET 6-Button Strategy (Bot 2):
 1. Stop Loss: Swing Low (10 bars) with ATR buffer, snapped down to legal SET tick.
 2. Board Lot: 100 shares. If 0.5% risk budget cannot buy 100 shares, order is rejected.
 3. Max Position Cap: 20% of 1,000,000 THB = 200,000 THB.
-4. Targets: Target 3R (+3.0R) and Target 5R (+5.0R), snapped to legal SET ticks.
+4. Targets: TP1 (+1.5R, stored in target_3r) and TP2 (+3.0R, stored in target_5r), snapped to legal SET ticks.
 """
 from typing import Dict, Optional
 import pandas as pd
@@ -18,6 +18,8 @@ class Thai6ButtonRiskManager:
         self.max_cap_pct = float(cfg.get("max_position_capital_pct", 0.20))  # 20% = 200,000 THB
         self.board_lot = int(cfg.get("board_lot_size", 100))
         self.trailing_ema = int(cfg.get("trailing_ema", 21))
+        self.tp1_r = float(cfg.get("tp1_r_multiple", 1.5))
+        self.tp2_r = float(cfg.get("tp2_r_multiple", 3.0))
 
     def calculate_position(self, ticker: str, df: pd.DataFrame, entry_price: float) -> Optional[Dict]:
         if entry_price <= 0 or len(df) < 15:
@@ -66,21 +68,22 @@ class Thai6ButtonRiskManager:
         pos_capital = round(shares * entry_price, 2)
 
         # Targets snapped to legal ticks
-        target_3r = round_to_set_tick(entry_price + 3.0 * risk_per_share, round_mode="up")
-        target_5r = round_to_set_tick(entry_price + 5.0 * risk_per_share, round_mode="up")
+        target_tp1 = round_to_set_tick(entry_price + self.tp1_r * risk_per_share, round_mode="up")
+        target_tp2 = round_to_set_tick(entry_price + self.tp2_r * risk_per_share, round_mode="up")
 
         return {
             "ticker": ticker,
-            "entry_price": entry_price,
+            "entry_price": round(entry_price, 2),
             "current_sl": sl,
             "stop_loss": sl,
             "risk_per_share": risk_per_share,
             "shares": shares,
             "current_shares": shares,
             "initial_shares": shares,
-            "target_3r": target_3r,
-            "target_5r": target_5r,
+            "target_3r": target_tp1,
+            "target_5r": target_tp2,
             "position_capital": pos_capital,
             "tp1_hit": False,
-            "tp2_hit": False
+            "tp2_hit": False,
+            "be_ratchet_hit": False,
         }
