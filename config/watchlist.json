@@ -35,10 +35,10 @@
       "entry_date": "2026-12-21",
       "buy_price": 12.95,
       "auto_paper_trade": true,
-      "current_price": 13.15,
-      "unrealized_pnl": 1320.0,
-      "current_r": 0.27,
-      "total_pnl": 1320.0
+      "current_price": 13.1,
+      "unrealized_pnl": 990.0,
+      "current_r": 0.2,
+      "total_pnl": 990.0
     },
     "KTB": {
       "ticker": "KTB",
@@ -59,10 +59,10 @@
       "entry_date": "2026-12-23",
       "buy_price": 43.9,
       "auto_paper_trade": true,
-      "current_price": 44.3,
-      "unrealized_pnl": 920.0,
-      "current_r": 0.19,
-      "total_pnl": 920.0
+      "current_price": 44.0,
+      "unrealized_pnl": 230.0,
+      "current_r": 0.05,
+      "total_pnl": 230.0
     },
     "ADVANC": {
       "ticker": "ADVANC",
@@ -82,7 +82,11 @@
       "buy_date": "2026-12-24",
       "entry_date": "2026-12-24",
       "buy_price": 342.0,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 340.0,
+      "unrealized_pnl": -400.0,
+      "current_r": -0.1,
+      "total_pnl": -400.0
     },
     "BBL": {
       "ticker": "BBL",
@@ -102,7 +106,11 @@
       "buy_date": "2026-12-24",
       "entry_date": "2026-12-24",
       "buy_price": 187.5,
-      "auto_paper_trade": true
+      "auto_paper_trade": true,
+      "current_price": 188.5,
+      "unrealized_pnl": 400.0,
+      "current_r": 0.08,
+      "total_pnl": 400.0
     }
   },
   "trade_history": [
@@ -161,7 +169,7 @@
     "MALEE",
     "KAMART"
   ],
-  "last_daily_scan_date": "2026-12-26",
+  "last_daily_scan_date": "2026-12-29",
   "active_positions": {},
   "last_scan_date": "2026-12-19"
 }
