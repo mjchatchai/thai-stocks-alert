@@ -83,10 +83,10 @@
       "entry_date": "2026-12-24",
       "buy_price": 342.0,
       "auto_paper_trade": true,
-      "current_price": 345.0,
-      "unrealized_pnl": 600.0,
-      "current_r": 0.15,
-      "total_pnl": 600.0
+      "current_price": 343.0,
+      "unrealized_pnl": 200.0,
+      "current_r": 0.05,
+      "total_pnl": 200.0
     },
     "BBL": {
       "ticker": "BBL",
@@ -107,10 +107,10 @@
       "entry_date": "2026-12-24",
       "buy_price": 187.5,
       "auto_paper_trade": true,
-      "current_price": 192.0,
-      "unrealized_pnl": 1800.0,
-      "current_r": 0.38,
-      "total_pnl": 1800.0
+      "current_price": 193.5,
+      "unrealized_pnl": 2400.0,
+      "current_r": 0.5,
+      "total_pnl": 2400.0
     },
     "BA": {
       "ticker": "BA",
@@ -131,10 +131,10 @@
       "entry_date": "2026-12-28",
       "buy_price": 19.1,
       "auto_paper_trade": true,
-      "current_price": 19.2,
-      "unrealized_pnl": 620.0,
-      "current_r": 0.12,
-      "total_pnl": 620.0
+      "current_price": 19.05,
+      "unrealized_pnl": -310.0,
+      "current_r": -0.06,
+      "total_pnl": -310.0
     }
   },
   "trade_history": [
@@ -193,7 +193,7 @@
     "MALEE",
     "KAMART"
   ],
-  "last_daily_scan_date": "2026-12-31",
+  "last_daily_scan_date": "2027-01-01",
   "active_positions": {},
   "last_scan_date": "2026-12-19"
 }
